@@ -1,0 +1,432 @@
+body{
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-family: 'Comfortaa';
+    font-size: 15px;
+     
+}
+.container{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100vh;
+}
+
+.col-left{
+    background-color: #4D6674;
+    flex: 65%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-items: center;
+
+}
+.col-right{
+    background-color: #324D5D;
+    flex: 35%;
+    display: flex;
+     padding: 10px;
+     align-items: center;
+justify-content: center;
+}
+.right-box{
+     
+    
+    text-align: center;
+    
+}
+.left-box{
+     
+    
+    text-align: center;
+     
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    
+}
+
+
+.roomcode-box{
+    margin-top: 15px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+padding: 10px;
+border-radius: 10px;
+}
+.roomcode-box>input{
+    margin: 5px;
+    padding: 5px;
+    border:2px solid #4D6674;
+    background-color: #4D6674;
+    border-radius: 5px;
+    color: greenyellow;
+    font-weight: 800;
+    font-size: 12px;
+    width: 80%;
+
+}
+#fileinput{
+    cursor: pointer;
+    position: relative;
+    top:0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    border: 1px solid #324D5D;
+    flex: 1;
+    opacity: 0;
+    
+}
+#drop_zone {
+    position: relative;
+    border: 5px dashed #324D5D;
+    width: 50vw;
+    height: 50vh;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: none;
+     
+}
+
+.file-transfer-area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  min-height: 400px;
+  flex-wrap: wrap;
+}
+
+.file-control-box {
+  background: linear-gradient(135deg, #4D6674 0%, #5a7585 100%);
+  border: 2px solid #324D5D;
+  border-radius: 15px;
+  padding: 30px;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  transition: all 0.3s ease;
+}
+
+.file-control-box.drag-over {
+  border: 2px solid #00ff88;
+  background: linear-gradient(135deg, #5a7585 0%, #6a8595 100%);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.received-files-box {
+  text-align: left;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(77, 102, 116, 0.6) 0%, rgba(90, 117, 133, 0.6) 100%);
+  border: 2px solid rgba(0, 212, 255, 0.4);
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.received-files-box > div:first-child {
+  text-align: center;
+  color: #00ff88;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 16px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+}
+
+.received-files-list {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 10px 0;
+  margin: 0;
+  max-height: 350px;
+  overflow-y: auto;
+  box-shadow: none;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.received-files-list:empty::after {
+  content: "No files received yet";
+  color: rgba(0, 212, 255, 0.5);
+  font-size: 13px;
+  text-align: center;
+  margin: auto;
+  font-style: italic;
+}
+
+.select-files-btn {
+  display: inline-block;
+  background-color: #00d4ff;
+  color: #000;
+  padding: 15px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  border: 2px solid #0099cc;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.select-files-btn:hover {
+  background-color: #00e6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.select-files-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.files-list {
+  margin: 20px 0;
+}
+
+.files-selected-info {
+  color: white;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.files-selected-info strong {
+  color: #00ff88;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.files-selected-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.files-selected-info li {
+  padding: 5px;
+  margin: 5px 0;
+  background: rgba(0, 255, 136, 0.1);
+  border-left: 3px solid #00ff88;
+  padding-left: 10px;
+  font-size: 12px;
+  color: #e0e0e0;
+}
+
+#sendFileBtn {
+  background-color: #00ff88;
+  color: #000;
+  padding: 15px 40px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: none;
+  margin-top: 10px;
+}
+
+#sendFileBtn:hover {
+  background-color: #00ff99;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+#sendFileBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.drop-area {
+  display: none;
+}
+
+.stats-area {
+  display: none;
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.fileprogress-box {
+  background: linear-gradient(135deg, #4D6674 0%, #5a7585 100%);
+  border: 2px solid #324D5D;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.progress {
+  font-size: 28px;
+  color: #00ff88;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  border: 2px solid #324D5D;
+  border-radius: 8px;
+  height: 25px;
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-bar-fill {
+  background: linear-gradient(90deg, #00ff88 0%, #00d4ff 100%);
+  width: 0%;
+  height: 100%;
+  transition: width 0.3s ease;
+  border-radius: 6px;
+}
+
+#filetransfer-text {
+  color: #00d4ff;
+  font-weight: bold;
+  font-size: 16px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+#speed {
+  color: #00ff88;
+  font-weight: bold;
+  display: block;
+  margin-top: 5px;
+}
+
+#filename-text {
+  color: #ffeb3b;
+  font-weight: bold;
+  display: block;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+#msglist {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 15px 0;
+  margin: 0;
+  max-height: 350px;
+  overflow-y: auto;
+  box-shadow: none;
+}
+
+#msglist a {
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+  margin: 10px 0;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-left: 4px solid #00d4ff;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#msglist a:hover {
+  background: rgba(0, 212, 255, 0.15);
+  border-left: 4px solid #00ff88;
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.2);
+}
+
+#msglist a small {
+  display: block;
+  font-size: 11px;
+  color: #00ff88;
+  margin-top: 5px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+#msglist a::before {
+  content: "✓ ";
+  color: #00ff88;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.info-box {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #00ff88;
+  font-size: 12px;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border-left: 3px solid #00d4ff;
+}
+
+/* Scrollbar styling for msglist */
+#msglist::-webkit-scrollbar {
+  width: 7px;
+}
+
+#msglist::-webkit-scrollbar-track {
+  background: rgba(50, 77, 93, 0.3);
+  border-radius: 10px;
+}
+
+#msglist::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d4ff 0%, #00ff88 100%);
+  border-radius: 10px;
+}
+
+#msglist::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00ffaa 0%, #00ffcc 100%);
+  box-shadow: 0 0 6px rgba(0, 255, 136, 0.5);
+}
+
+.speedlogs {
+  color: #00ff88;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 10px;
+  padding: 8px;
+  background: rgba(0, 255, 136, 0.1);
+  border-left: 3px solid #00ff88;
+  border-radius: 5px;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1024px) {
+  .file-transfer-area {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .file-control-box {
+    width: 90%;
+    max-width: 500px;
+  }
+  
+  .received-files-box {
+    width: 90%;
+    max-width: 500px;
+  }
+}
+  
+  

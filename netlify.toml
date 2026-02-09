@@ -1,0 +1,29 @@
+# Netlify Configuration
+# This file tells Netlify how to deploy your app
+
+[build]
+  # No build command needed - this is static HTML
+  command = "echo 'Deploying GigaDrop...'"
+  publish = "."
+
+# Cache rules
+[build.environment]
+  # These should be set in Netlify Dashboard: Site Settings → Build & Deploy → Environment
+  # REACT_APP_FIREBASE_API_KEY = "set-in-netlify-dashboard"
+  # REACT_APP_FIREBASE_AUTH_DOMAIN = "set-in-netlify-dashboard"
+  # (etc for all Firebase config)
+
+# Redirect all routes to index.html (for SPA routing if needed)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers for security and performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"

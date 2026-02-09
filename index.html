@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigaDrop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    <script>
+        function getParameterByName(name, url = window.location.href) {
+   name = name.replace(/[\[\]]/g, '\\$&');
+   var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+       results = regex.exec(url);
+   if (!results) return null;
+   if (!results[2]) return '';
+   return decodeURIComponent(results[2].replace(/\+/g, ' '));
+}
+var room_id;
+if(getParameterByName("room_id")==undefined)
+ {
+    room_id= (Math.random() + 1).toString(36).substring(2);
+    window.location.href=window.location.href+"?room_id="+room_id;
+}
+ else
+ room_id=getParameterByName("room_id")
+
+    </script>
+  <div class="container">
+    <div class="col-left">
+
+
+        <div class="left-box">
+
+          <div class="waiting-area">
+            <h2>Waiting for Peer</h2>
+            <img src="https://thumbs.gfycat.com/MadeupWillingKronosaurus-max-1mb.gif" />
+          </div>
+           
+          <div class="file-transfer-area" style="display: none;">
+            <!-- Send Files Section -->
+            <div class="file-control-box">
+              <div style="text-align: center; color: #00ff88; font-weight: bold; margin-bottom: 20px; font-size: 16px;">📤 Send Files</div>
+              
+              <label for="fileinput" class="select-files-btn">
+                📁 Select Files
+              </label>
+              <input type="file" id="fileinput" multiple style="display: none;">
+              
+              <div id="selected-files-list" class="files-list"></div>
+              
+              <button id="sendFileBtn" class="send-btn" style="display: none;">
+                ➤ Send Files
+              </button>
+            </div>
+            
+            <!-- Receive Files Section -->
+            <div class="file-control-box received-files-box">
+              <div style="text-align: center; color: #00ff88; font-weight: bold; margin-bottom: 20px; font-size: 16px;">📥 Received Files</div>
+              <div id="msglist" class="received-files-list"></div>
+            </div>
+          </div>
+
+          <div class="stats-area">
+            <div class="fileprogress-box">
+              <span id="filetransfer-text">Uploading</span>
+              <span id="filename-text"></span>
+              <div class="progress" id="progress">0%</div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" style="height:25px;"></div>
+              </div>
+              <span id="speed"></span>
+            </div>
+          </div>
+           
+        </div>
+
+
+    </div>
+    <div class="col-right">
+        <div class="right-box">
+            <img src="logo.png"  height="80px"/>
+            <br>
+            Welcome to GigaDrop. <br>Share Large files Securly to Other Device
+             <br>
+             <div class="roomcode-box">
+                Room Link:<br><input type="text" id="room_id" />
+             </div>
+             <br>
+             <div class="info-box">
+                My Peer ID: <span id="mypeerid"></span>
+                <br>
+                             
+                
+                
+                <p class="speedlogs"></p>
+                 
+                             PeerList
+                             <div id="peerList"></div>
+                           
+             </div>
+             
+        </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase.js"></script>
+  
+  <!-- Environment Variables Setup for Netlify -->
+  <script>
+    // For Netlify: Since this is static HTML, we read env vars from a separate endpoint
+    // Fallback: Use localStorage or prompt user
+    function initializeConfig() {
+      // First, try to load from localStorage (user may have set it)
+      const savedConfig = localStorage.getItem('FIREBASE_CONFIG');
+      if (savedConfig) {
+        try {
+          window.FIREBASE_CONFIG = JSON.parse(savedConfig);
+          console.log('✅ Config loaded from localStorage');
+          return;
+        } catch(e) {
+          console.error('Invalid config in localStorage');
+        }
+      }
+      
+      // Check if env vars are available (local dev with .env file)
+      fetch('.env.example')
+        .then(r => r.text())
+        .then(text => {
+          const lines = text.split('\n');
+          const config = {};
+          lines.forEach(line => {
+            if (line.includes('=') && !line.startsWith('#')) {
+              const [key, ...values] = line.split('=');
+              const value = values.join('=').trim();
+              if (value && !value.includes('YOUR_')) {
+                config[key.trim()] = value;
+              }
+            }
+          });
+          
+          if (Object.keys(config).length > 0) {
+            window.FIREBASE_CONFIG = {
+              apiKey: config.REACT_APP_FIREBASE_API_KEY || 'NOT_SET',
+              authDomain: config.REACT_APP_FIREBASE_AUTH_DOMAIN || 'giga-file-transfer-2ecaa.firebaseapp.com',
+              databaseURL: config.REACT_APP_FIREBASE_DATABASE_URL || 'https://giga-file-transfer-2ecaa-default-rtdb.asia-southeast1.firebasedatabase.app',
+              projectId: config.REACT_APP_FIREBASE_PROJECT_ID || 'giga-file-transfer-2ecaa',
+              storageBucket: config.REACT_APP_FIREBASE_STORAGE_BUCKET || 'giga-file-transfer-2ecaa.appspot.com',
+              messagingSenderId: config.REACT_APP_FIREBASE_MESSAGING_SENDER_ID || '772368745608',
+              appId: config.REACT_APP_FIREBASE_APP_ID || '1:772368745608:web:6ba3950e44029297ddcb3d',
+              measurementId: config.REACT_APP_FIREBASE_MEASUREMENT_ID || 'G-0ZLQHR98M6'
+            };
+            console.log('✅ Config loaded from .env.example');
+          }
+        })
+        .catch(() => {
+          // Fallback to defaults + user input
+          const apiKey = prompt('Firebase API Key required:\n\nGo to Firebase Console → Project Settings → Web App → Copy apiKey');
+          if (apiKey && !apiKey.includes('YOUR_')) {
+            window.FIREBASE_CONFIG = {
+              apiKey: apiKey,
+              authDomain: 'giga-file-transfer-2ecaa.firebaseapp.com',
+              databaseURL: 'https://giga-file-transfer-2ecaa-default-rtdb.asia-southeast1.firebasedatabase.app',
+              projectId: 'giga-file-transfer-2ecaa',
+              storageBucket: 'giga-file-transfer-2ecaa.appspot.com',
+              messagingSenderId: '772368745608',
+              appId: '1:772368745608:web:6ba3950e44029297ddcb3d',
+              measurementId: 'G-0ZLQHR98M6'
+            };
+            localStorage.setItem('FIREBASE_CONFIG', JSON.stringify(window.FIREBASE_CONFIG));
+            console.log('✅ Config set from user input');
+          }
+        });
+    }
+    
+    initializeConfig();
+  </script>
+  
+  <!-- Firebase Configuration -->
+  <script src="config.js"></script>
+  
+  <!-- PeerJS Library - MUST load before scripts.js -->
+  <script src="https://unpkg.com/peerjs@1.3.1/dist/peerjs.min.js"></script>
+  
+  <!-- Main Application Script -->
+  <script src="scripts.js"></script>
+  
+  <script>
+    function dragOverHandler(ev) {
+      console.log('File(s) in drop zone');
+      ev.preventDefault();
+      ev.dataTransfer.dropEffect = 'copy';
+      document.querySelector('.file-control-box').classList.add('drag-over');
+    }
+    
+    function dragLeaveHandler(ev) {
+      document.querySelector('.file-control-box').classList.remove('drag-over');
+    }
+    
+    function dropHandler(ev) {
+      console.log('File(s) dropped');
+      ev.preventDefault();
+      document.querySelector('.file-control-box').classList.remove('drag-over');
+      
+      // Get the dropped files
+      const files = ev.dataTransfer.files;
+      
+      if (files && files.length > 0) {
+        // Set the file input
+        const dataTransfer = new DataTransfer();
+        for (let i = 0; i < files.length; i++) {
+          dataTransfer.items.add(files[i]);
+        }
+        document.getElementById('fileinput').files = dataTransfer.files;
+        
+        // Display the files
+        displaySelectedFiles(files);
+      }
+    }
+    
+    function displaySelectedFiles(files) {
+      const listContainer = document.getElementById('selected-files-list');
+      listContainer.innerHTML = '';
+      
+      if (files.length > 0) {
+        const list = document.createElement('div');
+        list.className = 'files-selected-info';
+        
+        let html = '<strong>📋 Selected Files (' + files.length + '):</strong><ul>';
+        let totalSize = 0;
+        
+        for (let i = 0; i < files.length; i++) {
+          const sizeKB = (files[i].size / 1024).toFixed(2);
+          totalSize += files[i].size;
+          html += '<li>' + files[i].name + ' (' + sizeKB + ' KB)</li>';
+        }
+        
+        html += '</ul>';
+        const totalSizeMB = (totalSize / (1024 * 1024)).toFixed(2);
+        html += '<strong>Total: ' + totalSizeMB + ' MB</strong>';
+        
+        list.innerHTML = html;
+        listContainer.appendChild(list);
+        
+        // Show send button
+        document.getElementById('sendFileBtn').style.display = 'block';
+      }
+    }
+
+    const peers_list = [];
+    
+    function initializePeerListeners() {
+      // Check if database is initialized
+      if (typeof window.database === 'undefined') {
+        console.error('Database not initialized. Check your Firebase config in config.js');
+        setTimeout(initializePeerListeners, 1000); // Retry after 1 second
+        return;
+      }
+      
+      console.log('Initializing peer listeners for room:', room_id);
+      
+      // Wait for database to be initialized
+      var usersRef = window.database.ref('users/rooms/'+room_id+'/users');
+      usersRef.on('value',(snap)=>{
+        snap.forEach(function(childSnapshot) {
+          var childKey = childSnapshot.key;
+          var childData = childSnapshot.val();
+          console.log('Peer found:', childKey)
+          if(!peers_list.includes(childKey) && childKey!=mypeerid)
+          {
+            $('.waiting-area').hide();
+            $('.file-transfer-area').show()
+            $('#peerList').append('<p id="'+childKey+'">'+childKey+'</p>')
+            peers_list.push(childKey)
+            connectPeer(childKey)
+          }
+        });
+      });
+
+      usersRef.on('child_removed', (data) => {
+        console.log("Peer disconnected: " + data.key)
+        $('#'+data.key).remove();
+      });
+    }
+
+    $("document").ready(function(){
+      // Add drag-drop listeners to the file control box
+      const fileBox = document.querySelector('.file-control-box');
+      fileBox.addEventListener('dragover', dragOverHandler);
+      fileBox.addEventListener('dragleave', dragLeaveHandler);
+      fileBox.addEventListener('drop', dropHandler);
+      
+      // File input change handler
+      $("#fileinput").change(function() {
+        const files = this.files;
+        if (files && files.length > 0) {
+          displaySelectedFiles(files);
+          console.log('Files selected:', files.length);
+        }
+      });
+      
+      // Set room link in input field
+      $('#room_id').val(location.origin + location.pathname+"?room_id="+room_id)
+      
+      // Initialize peer listeners after a short delay to ensure everything is ready
+      setTimeout(initializePeerListeners, 1000);
+    });
+  </script>
+  
+
+</body>
+</html>

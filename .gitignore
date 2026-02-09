@@ -1,0 +1,24 @@
+# Environment variables - NEVER commit these with real values
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# IDE and OS files
+.DS_Store
+*.log
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Backups
+*.bak
+*.backup
+
